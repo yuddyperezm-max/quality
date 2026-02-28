@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session 3 (PM) – Submission-Ready Quality Audit</title>
+<style>
+  :root {
+    --blue-primary: #004A99;
+    --blue-secondary: #699CBA;
+    --bg-light: #E8F2F9;
+    --white: #FFFFFF;
+    --yellow: #F7D34A;
+    --green: #239848;
+    --text-dark: #1a2a3a;
+    --text-mid: #3a5a7a;
+    --border: #c4d9ec;
+    --shadow: 0 2px 12px rgba(0,74,153,0.10);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    padding-top: 68px;
+    min-height: 100vh;
+  }
+
+  /* TOP BAR */
+  #topbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: var(--blue-primary);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    height: 56px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+  #topbar h1 {
+    font-family: 'Georgia', serif;
+    font-size: 0.88rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .time-chip {
+    background: var(--yellow);
+    color: var(--blue-primary);
+    font-family: 'Georgia', serif;
+    font-size: 0.78rem;
+    font-weight: bold;
+    padding: 5px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+
+  /* MAIN LAYOUT */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 16px 60px;
+  }
+
+  /* IDENTITY ROW */
+  .identity-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .identity-row .field-group {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  /* PURPOSE BAR */
+  .purpose-bar {
+    background: var(--blue-primary);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    font-family: 'Georgia', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+  }
+  .purpose-bar strong {
+    background: var(--yellow);
+    color: var(--blue-primary);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-style: normal;
+    font-weight: bold;
+  }
+
+  /* STEP CARDS */
+  .step-card {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+    transition: opacity 0.3s, filter 0.3s;
+  }
+  .step-card.locked {
+    opacity: 0.55;
+    filter: grayscale(0.3);
+    pointer-events: none;
+    position: relative;
+  }
+  .step-card.locked::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: rgba(232,242,249,0.35);
+    pointer-events: all;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .step-badge {
+    background: var(--blue-primary);
+    color: var(--white);
+    font-family: 'Georgia', serif;
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .step-title {
+    font-family: 'Georgia', serif;
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: var(--blue-primary);
+  }
+  .step-time {
+    margin-left: auto;
+    font-size: 0.75rem;
+    color: var(--blue-secondary);
+    font-style: italic;
+  }
+
+  .lock-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: #7a8a9a;
+    background: #f0f4f8;
+    border: 1px dashed #b0c4d8;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .lock-icon { font-size: 1rem; }
+
+  /* FORM ELEMENTS */
+  label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: bold;
+    color: var(--text-mid);
+    margin-bottom: 4px;
+  }
+  input[type="text"], textarea {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 6px;
+    padding: 9px 12px;
+    font-family: 'Georgia', serif;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    background: var(--white);
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  input[type="text"]:focus, textarea:focus {
+    outline: none;
+    border-color: var(--blue-primary);
+    box-shadow: 0 0 0 3px rgba(0,74,153,0.12);
+  }
+
+  .field-group { margin-bottom: 14px; }
+
+  /* RADIO OPTIONS */
+  .radio-group { display: flex; flex-direction: column; gap: 10px; }
+  .radio-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--bg-light);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    min-height: 44px;
+  }
+  .radio-option:hover { border-color: var(--blue-secondary); background: #dceaf5; }
+  .radio-option input[type="radio"] {
+    width: 18px; height: 18px;
+    margin-top: 2px;
+    accent-color: var(--blue-primary);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .radio-option.selected {
+    border-color: var(--blue-primary);
+    background: #d0e4f5;
+  }
+  .radio-label-text {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .radio-num {
+    font-weight: bold;
+    color: var(--blue-primary);
+    margin-right: 4px;
+  }
+
+  .micro-tip {
+    background: #fff8d6;
+    border-left: 3px solid var(--yellow);
+    border-radius: 0 6px 6px 0;
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    color: #6a5200;
+    margin-top: 12px;
+    font-style: italic;
+  }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--blue-primary);
+    color: var(--white);
+    border: none;
+    border-radius: 8px;
+    padding: 11px 20px;
+    font-family: 'Georgia', serif;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .btn:hover { background: #003a7a; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn:focus { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  .btn.secondary {
+    background: var(--white);
+    color: var(--blue-primary);
+    border: 2px solid var(--blue-primary);
+  }
+  .btn.secondary:hover { background: var(--bg-light); }
+  .btn.green-btn { background: var(--green); }
+  .btn.green-btn:hover { background: #1a7035; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+
+  .error-msg {
+    color: #c0392b;
+    font-size: 0.82rem;
+    margin-top: 6px;
+    display: none;
+  }
+  .error-msg.visible { display: block; }
+  .success-msg {
+    color: var(--green);
+    font-size: 0.82rem;
+    margin-top: 6px;
+    font-weight: bold;
+    display: none;
+  }
+  .success-msg.visible { display: block; }
+
+  /* READING ITEMS */
+  .reading-item {
+    background: var(--bg-light);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  .reading-item a {
+    color: var(--blue-primary);
+    font-weight: bold;
+    font-size: 0.88rem;
+    text-decoration: underline;
+    display: inline-block;
+    margin-top: 4px;
+    word-break: break-all;
+  }
+  .reading-item a:hover { color: #003a7a; }
+  .reading-title {
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .read-this {
+    font-size: 0.8rem;
+    background: var(--yellow);
+    color: #4a3500;
+    padding: 2px 7px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-bottom: 4px;
+    font-weight: bold;
+  }
+
+  /* CHECKBOX ROWS */
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #e8eff6;
+  }
+  .check-row:last-child { border-bottom: none; }
+  .check-row input[type="checkbox"] {
+    width: 20px; height: 20px;
+    margin-top: 1px;
+    accent-color: var(--blue-primary);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .check-label {
+    font-size: 0.88rem;
+    line-height: 1.4;
+    flex: 1;
+  }
+  .evidence-field {
+    margin-top: 6px;
+  }
+  .evidence-field input {
+    font-size: 0.82rem;
+    padding: 6px 10px;
+    color: #555;
+  }
+  .evidence-field label {
+    font-size: 0.75rem;
+    color: #6a8aa0;
+    font-weight: normal;
+    margin-bottom: 2px;
+  }
+
+  /* AUDIT GROUP */
+  .audit-group { margin-bottom: 16px; }
+  .audit-group-title {
+    font-family: 'Georgia', serif;
+    font-size: 0.82rem;
+    font-weight: bold;
+    color: var(--white);
+    background: var(--blue-secondary);
+    padding: 4px 10px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    display: inline-block;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  /* GENERATED SENTENCES */
+  .generated-block {
+    background: var(--bg-light);
+    border: 1.5px solid var(--blue-secondary);
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 14px;
+  }
+  .generated-label {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--blue-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 6px;
+  }
+
+  /* TRANSPARENCY */
+  .transparency-block {
+    background: #fff8d6;
+    border: 1.5px solid var(--yellow);
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 16px;
+  }
+  .transparency-title {
+    font-weight: bold;
+    font-size: 0.85rem;
+    color: #6a5200;
+    margin-bottom: 8px;
+  }
+  .transparency-note {
+    font-size: 0.78rem;
+    color: #8a6500;
+    font-style: italic;
+    margin-top: 8px;
+  }
+
+  /* DELIVERABLES BOX */
+  #deliverables-section {
+    background: var(--white);
+    border: 2.5px solid var(--green);
+    border-radius: 12px;
+    padding: 22px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(35,152,72,0.10);
+    display: none;
+  }
+  #deliverables-section.visible { display: block; }
+  .deliverables-title {
+    font-family: 'Georgia', serif;
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--green);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .deliverables-location {
+    font-size: 0.82rem;
+    color: var(--text-mid);
+    background: #edfaf1;
+    border-radius: 5px;
+    padding: 6px 10px;
+    margin-bottom: 12px;
+  }
+
+  /* PADLET/DOWNLOAD SECTION */
+  #padlet-section {
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 20px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+    display: none;
+  }
+  #padlet-section.visible { display: block; }
+  .padlet-instruction {
+    font-size: 0.88rem;
+    color: var(--text-mid);
+    margin-bottom: 14px;
+    background: var(--bg-light);
+    border-radius: 6px;
+    padding: 10px 13px;
+    border-left: 3px solid var(--blue-secondary);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap {
+    background: #d0dde8;
+    border-radius: 10px;
+    height: 6px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    background: var(--blue-primary);
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* READING CONFIRM CHECKBOX */
+  .reading-confirm {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-light);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .reading-confirm input[type="checkbox"] {
+    width: 20px; height: 20px;
+    accent-color: var(--blue-primary);
+    cursor: pointer;
+  }
+
+  hr.section-rule {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+  }
+
+  @media (max-width: 480px) {
+    #topbar h1 { font-size: 0.74rem; }
+    .time-chip { font-size: 0.7rem; padding: 4px 9px; }
+    main { padding: 16px 10px 50px; }
+    .step-title { font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar" role="banner">
+  <h1>SESSION 3 (PM) – SUBMISSION-READY QUALITY AUDIT</h1>
+  <span class="time-chip" aria-label="Estimated time: 20 to 25 minutes">⏱ TIME: 20–25 min</span>
+</div>
+
+<main>
+  <!-- IDENTITY ROW -->
+  <div class="identity-row">
+    <div class="field-group">
+      <label for="fname">First Name</label>
+      <input type="text" id="fname" name="fname" placeholder="e.g. Maria" autocomplete="given-name">
+    </div>
+    <div class="field-group">
+      <label for="lname">Last Name</label>
+      <input type="text" id="lname" name="lname" placeholder="e.g. García" autocomplete="family-name">
+    </div>
+  </div>
+
+  <!-- PROGRESS BAR -->
+  <div class="progress-bar-wrap" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Worksheet progress">
+    <div class="progress-bar-fill" id="progressFill"></div>
+  </div>
+
+  <!-- PURPOSE BAR -->
+  <div class="purpose-bar" role="note">
+    Make your <strong>prototype</strong> submission-ready: <strong>clarity</strong> + <strong>interaction</strong> + <strong>low load</strong> + <strong>functional multimodality</strong>.
+  </div>
+
+  <!-- ─────────── STEP 1 ─────────── -->
+  <section class="step-card" id="step1" aria-labelledby="step1-title">
+    <div class="step-header">
+      <span class="step-badge">STEP 1</span>
+      <span class="step-title" id="step1-title">Choose ONE Quality Lens</span>
+      <span class="step-time">3 min</span>
+    </div>
+
+    <fieldset style="border:none; padding:0; margin:0;">
+      <legend style="font-size:0.84rem; color:var(--text-mid); margin-bottom:12px;">Select the lens that best fits your prototype's biggest breakdown:</legend>
+      <div class="radio-group" role="radiogroup" aria-required="true" id="lensGroup">
+        <label class="radio-option" id="lens-opt-1">
+          <input type="radio" name="lens" value="Cognitive load (reduce extraneous load)" aria-describedby="lens-label-1">
+          <span class="radio-label-text" id="lens-label-1"><span class="radio-num">1.</span> Cognitive load <em>(reduce extraneous load)</em></span>
+        </label>
+        <label class="radio-option" id="lens-opt-2">
+          <input type="radio" name="lens" value="Interaction clarity (who does what, when, why)" aria-describedby="lens-label-2">
+          <span class="radio-label-text" id="lens-label-2"><span class="radio-num">2.</span> Interaction clarity <em>(who does what, when, why)</em></span>
+        </label>
+        <label class="radio-option" id="lens-opt-3">
+          <input type="radio" name="lens" value="Multimodality function (supports meaning, not decoration)" aria-describedby="lens-label-3">
+          <span class="radio-label-text" id="lens-label-3"><span class="radio-num">3.</span> Multimodality function <em>(supports meaning, not decoration)</em></span>
+        </label>
+        <label class="radio-option" id="lens-opt-4">
+          <input type="radio" name="lens" value="Instructions & task outcome (can a student do it without teacher help)" aria-describedby="lens-label-4">
+          <span class="radio-label-text" id="lens-label-4"><span class="radio-num">4.</span> Instructions &amp; task outcome <em>(can a student do it without teacher help)</em></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="micro-tip" role="note">
+      💡 Pick the lens that caused the biggest breakdown in User Test Round 1.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" id="unlockStep2Btn" type="button" onclick="tryUnlockStep2()">Unlock next step →</button>
+    </div>
+    <p class="error-msg" id="step1Error" role="alert">Please select a quality lens before continuing.</p>
+  </section>
+
+  <!-- ─────────── STEP 2 ─────────── -->
+  <section class="step-card locked" id="step2" aria-labelledby="step2-title" aria-disabled="true">
+    <div class="step-header">
+      <span class="step-badge">STEP 2</span>
+      <span class="step-title" id="step2-title">Mini-Reading</span>
+      <span class="step-time">5 min</span>
+    </div>
+
+    <div class="lock-label" id="step2LockLabel" aria-live="polite">
+      <span class="lock-icon" aria-hidden="true">🔒</span>
+      Locked — complete the previous step to continue.
+    </div>
+
+    <div id="step2Content" hidden>
+      <p style="font-size:0.85rem; color:var(--text-mid); margin-bottom:14px;">Read the source matched to your chosen lens. All three are listed — you may skim the others.</p>
+
+      <div class="reading-item">
+        <div class="reading-title">1 · Mayer &amp; Fiorella — Extraneous Processing Principles</div>
+        <span class="read-this">READ THIS: p.1–2 (overview + definitions of 5 principles)</span>
+        <br>
+        <a href="https://edtechuvic.ca/wp-content/uploads/sites/11/2022/09/principles-for-reducing-extraneous-processing-in-multimedia-learning-coherence-signaling-redundancy-spatial-contiguity-and-temporal-contiguity-principles.pdf" target="_blank" rel="noopener" aria-label="Open Mayer and Fiorella PDF in new tab">Open PDF ↗</a>
+      </div>
+
+      <div class="reading-item">
+        <div class="reading-title">2 · Cooper — AJET Cognitive Load Theory</div>
+        <span class="read-this">READ THIS: first 1–2 pages (core idea)</span>
+        <br>
+        <a href="https://ajet.org.au/index.php/AJET/article/download/2322/1146/7314" target="_blank" rel="noopener" aria-label="Open Cooper AJET PDF in new tab">Open PDF ↗</a>
+      </div>
+
+      <div class="reading-item">
+        <div class="reading-title">3 · British Council — Materials Evaluation &amp; Development</div>
+        <span class="read-this">READ THIS: skim headings + choose ONE criterion to apply</span>
+        <br>
+        <a href="https://www.teachingenglish.org.uk/sites/teacheng/files/pub_F044%20ELT-33%20ELT%20Textbooks%20and%20Materials%20-%20Problems%20in%20Evaluation%20and%20Development_v3.pdf" target="_blank" rel="noopener" aria-label="Open British Council PDF in new tab">Open PDF ↗</a>
+      </div>
+
+      <label class="reading-confirm" for="readingCheck">
+        <input type="checkbox" id="readingCheck" onchange="tryUnlockStep3()">
+        <span>☐ I completed the mini-reading (5 minutes).</span>
+      </label>
+      <p class="error-msg" id="step2Error" role="alert">Please confirm you completed the mini-reading.</p>
+    </div>
+  </section>
+
+  <!-- ─────────── STEP 3 ─────────── -->
+  <section class="step-card locked" id="step3" aria-labelledby="step3-title" aria-disabled="true">
+    <div class="step-header">
+      <span class="step-badge">STEP 3</span>
+      <span class="step-title" id="step3-title">Quality Audit</span>
+      <span class="step-time">8 min</span>
+    </div>
+
+    <div class="lock-label" id="step3LockLabel" aria-live="polite">
+      <span class="lock-icon" aria-hidden="true">🔒</span>
+      Locked — complete the previous step to continue.
+    </div>
+
+    <div id="step3Content" hidden>
+      <p style="font-size:0.84rem; color:var(--text-mid); margin-bottom:14px;">Check each item and add evidence where you can. You need <strong>at least 5 checks</strong> and <strong>1 evidence note</strong> to continue.</p>
+
+      <!-- Group 1 -->
+      <div class="audit-group">
+        <div class="audit-group-title">1 · Task &amp; Outcome</div>
+        <div class="check-row">
+          <input type="checkbox" id="audit1" class="audit-check" onchange="checkAuditProgress()">
+          <div style="flex:1">
+            <label for="audit1" class="check-label">Task is one sentence and visible at the top</label>
+            <div class="evidence-field">
+              <label for="ev1">Evidence in prototype:</label>
+              <input type="text" id="ev1" class="evidence-input" placeholder="e.g. Task header visible on page 1" oninput="checkAuditProgress()">
+            </div>
+          </div>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="audit2" class="audit-check" onchange="checkAuditProgress()">
+          <div style="flex:1">
+            <label for="audit2" class="check-label">Outcome/product is explicit</label>
+            <div class="evidence-field">
+              <label for="ev2">Evidence in prototype:</label>
+              <input type="text" id="ev2" class="evidence-input" placeholder="e.g. 'You will produce...' line included" oninput="checkAuditProgress()">
+            </div>
+          </div>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="audit10" class="audit-check" onchange="checkAuditProgress()">
+          <div style="flex:1">
+            <label for="audit10" class="check-label">The prototype can be used without teacher explanation (usability)</label>
+            <div class="evidence-field">
+              <label for="ev10">Evidence in prototype:</label>
+              <input type="text" id="ev10" class="evidence-input" placeholder="e.g. tested independently in user test" oninput="checkAuditProgress()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 2 -->
+      <div class="audit-group">
+        <div class="audit-group-title">2 · Interaction</div>
+        <div class="check-row">
+          <input type="checkbox" id="audit3" class="audit-check" onchange="checkAuditProgress()">
+          <div style="flex:1">
+            <label for="audit3" class="check-label">Interaction steps are written (I/P/G) not implied</label>
+            <div class="evidence-field">
+              <label for="ev3">Evidence in prototype:</label>
+              <input type="text" id="ev3" class="evidence-input" placeholder="e.g. Steps labelled Individual → Pair → Group" oninput="checkAuditProgress()">
+            </div>
+          </div>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="audit9" class="audit-check" onchange="checkAuditProgress()">
+          <div style="flex:1">
+            <label for="audit9" class="check-label">Instructions are chunked into steps (low load)</label>
+            <div class="evidence-field">
+              <label for="ev9">Evidence in prototype:</label>
+              <input type="text" id="ev9" class="evidence-input" placeholder="e.g. numbered instruction boxes used" oninput="checkAuditProgress()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 3 -->
+      <div class="audit-group">
+        <div class="audit-group-title">3 · Low Load Supports</div>
+        <div class="check-row">
+          <input type="checkbox" id="audit4" class="audit-check" onchange="checkAuditProgress()">
+          <div style="flex:1">
+            <label for="audit4" class="check-label">Supports are visible (model / word bank / sentence frames / example)</label>
+            <div class="evidence-field">
+              <label for="ev4">Evidence in prototype:</label>
+              <input type="text" id="ev4" class="evidence-input" placeholder="e.g. sentence frames in left column" oninput="checkAuditProgress()">
+            </div>
+          </div>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="audit5" class="audit-check" onchange="checkAuditProgress()">
+          <div style="flex:1">
+            <label for="audit5" class="check-label">Signaling guides sequence (numbers, labels, bolding)</label>
+            <div class="evidence-field">
+              <label for="ev5">Evidence in prototype:</label>
+              <input type="text" id="ev5" class="evidence-input" placeholder="e.g. bold step numbers throughout" oninput="checkAuditProgress()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Group 4 -->
+      <div class="audit-group">
+        <div class="audit-group-title">4 · Functional Multimodality</div>
+        <div class="check-row">
+          <input type="checkbox" id="audit6" class="audit-check" onchange="checkAuditProgress()">
+          <div style="flex:1">
+            <label for="audit6" class="check-label">No decorative or redundant elements (coherence)</label>
+            <div class="evidence-field">
+              <label for="ev6">Evidence in prototype:</label>
+              <input type="text" id="ev6" class="evidence-input" placeholder="e.g. background image removed after user test" oninput="checkAuditProgress()">
+            </div>
+          </div>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="audit7" class="audit-check" onchange="checkAuditProgress()">
+          <div style="flex:1">
+            <label for="audit7" class="check-label">Avoid redundancy (don't duplicate the same message across modes)</label>
+            <div class="evidence-field">
+              <label for="ev7">Evidence in prototype:</label>
+              <input type="text" id="ev7" class="evidence-input" placeholder="e.g. audio and on-screen text are complementary" oninput="checkAuditProgress()">
+            </div>
+          </div>
+        </div>
+        <div class="check-row">
+          <input type="checkbox" id="audit8" class="audit-check" onchange="checkAuditProgress()">
+          <div style="flex:1">
+            <label for="audit8" class="check-label">Text and visuals are placed together when needed (contiguity)</label>
+            <div class="evidence-field">
+              <label for="ev8">Evidence in prototype:</label>
+              <input type="text" id="ev8" class="evidence-input" placeholder="e.g. caption directly below each image" oninput="checkAuditProgress()">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="error-msg" id="step3Error" role="alert">Please check at least 5 items AND fill in at least 1 evidence note.</p>
+      <div style="margin-top:10px; font-size:0.8rem; color:var(--blue-secondary);" id="auditCounter" aria-live="polite">Checked: 0 / 10 &nbsp;|&nbsp; Evidence notes: 0</div>
+
+      <div class="btn-row">
+        <button class="btn" id="unlockStep4Btn" type="button" onclick="tryUnlockStep4()">Unlock next step →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── STEP 4 ─────────── -->
+  <section class="step-card locked" id="step4" aria-labelledby="step4-title" aria-disabled="true">
+    <div class="step-header">
+      <span class="step-badge">STEP 4</span>
+      <span class="step-title" id="step4-title">From Evidence to Decisions</span>
+      <span class="step-time">5 min</span>
+    </div>
+
+    <div class="lock-label" id="step4LockLabel" aria-live="polite">
+      <span class="lock-icon" aria-hidden="true">🔒</span>
+      Locked — complete the previous step to continue.
+    </div>
+
+    <div id="step4Content" hidden>
+
+      <div style="margin-bottom:18px;">
+        <p style="font-weight:bold; font-size:0.88rem; color:var(--blue-primary); margin-bottom:10px;">Top 2 breakdown moments from User Test Round 1:</p>
+        <div class="field-group">
+          <label for="breakdown1">Breakdown 1:</label>
+          <input type="text" id="breakdown1" placeholder="e.g. Students didn't know when to move to the next box" oninput="checkFinalProgress()">
+        </div>
+        <div class="field-group">
+          <label for="breakdown2">Breakdown 2:</label>
+          <input type="text" id="breakdown2" placeholder="e.g. The image confused rather than supported the text" oninput="checkFinalProgress()">
+        </div>
+      </div>
+
+      <hr class="section-rule">
+
+      <div style="margin-bottom:18px;">
+        <p style="font-weight:bold; font-size:0.88rem; color:var(--blue-primary); margin-bottom:10px;">Top 2 changes I will implement now (high leverage):</p>
+        <div class="field-group">
+          <label for="change1">Change 1 (must-do):</label>
+          <input type="text" id="change1" placeholder="e.g. Add numbered step markers to each section" oninput="checkFinalProgress()">
+        </div>
+        <div class="field-group">
+          <label for="change2">Change 2 (high impact):</label>
+          <input type="text" id="change2" placeholder="e.g. Replace decorative image with a labelled diagram" oninput="checkFinalProgress()">
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn" id="generateBtn" type="button" onclick="generateRationale()">Generate my 2 rationale sentences ✦</button>
+      </div>
+
+      <div class="generated-block" id="rationaleSentences" hidden>
+        <div class="generated-label">Rationale — edit before submitting</div>
+        <div class="field-group">
+          <label for="sentence1">Sentence 1:</label>
+          <textarea id="sentence1" rows="3"></textarea>
+        </div>
+        <div class="field-group">
+          <label for="sentence2">Sentence 2:</label>
+          <textarea id="sentence2" rows="3"></textarea>
+        </div>
+      </div>
+
+      <div class="transparency-block">
+        <div class="transparency-title">🔍 Transparency (required)</div>
+        <div class="field-group">
+          <label for="aiUsed">AI used for:</label>
+          <input type="text" id="aiUsed" placeholder="e.g. drafting rationale sentences" oninput="checkFinalProgress()">
+        </div>
+        <div class="field-group">
+          <label for="myDecision">My decision/edit:</label>
+          <input type="text" id="myDecision" placeholder="e.g. I rewrote sentence 2 to match my specific context" oninput="checkFinalProgress()">
+        </div>
+        <p class="transparency-note">⚠ AI supports; teacher decides. Do not copy/paste without editing.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─────────── DELIVERABLES ─────────── -->
+  <section id="deliverables-section" aria-labelledby="deliv-title">
+    <div class="deliverables-title" id="deliv-title">
+      <span aria-hidden="true">✅</span> Deliverables (submit)
+    </div>
+    <div class="deliverables-location">
+      📍 Submit in <strong>Brightspace</strong> (Session 3 → Assignment: Prototype + Technical Sheet).
+    </div>
+
+    <div class="check-row"><input type="checkbox" id="d1" aria-label="Deliverable 1"><label for="d1" class="check-label">☐ Quality audit completed (screenshot or copied text)</label></div>
+    <div class="check-row"><input type="checkbox" id="d2" aria-label="Deliverable 2"><label for="d2" class="check-label">☐ Top 2 breakdown moments + top 2 changes</label></div>
+    <div class="check-row"><input type="checkbox" id="d3" aria-label="Deliverable 3"><label for="d3" class="check-label">☐ 2 rationale-ready sentences</label></div>
+    <div class="check-row"><input type="checkbox" id="d4" aria-label="Deliverable 4"><label for="d4" class="check-label">☐ Updated prototype link/screenshot</label></div>
+    <div class="check-row"><input type="checkbox" id="d5" aria-label="Deliverable 5"><label for="d5" class="check-label">☐ Transparency line</label></div>
+  </section>
+
+  <!-- ─────────── DOWNLOAD EVIDENCE ─────────── -->
+  <section id="padlet-section" aria-labelledby="evidence-title">
+    <div class="step-header">
+      <span class="step-badge" style="background:var(--green);">EVIDENCE</span>
+      <span class="step-title" id="evidence-title">Download Evidence</span>
+    </div>
+
+    <div class="padlet-instruction">
+      Download your completed audit as a PDF to attach to your Brightspace submission.
+    </div>
+
+    <div class="btn-row">
+      <button class="btn green-btn" type="button" onclick="downloadEvidence()">⬇ Download evidence (PDF)</button>
+    </div>
+    <p class="success-msg" id="downloadSuccess" role="status">File downloaded!</p>
+  </section>
+
+</main>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let step1Unlocked = true;
+let step2Unlocked = false;
+let step3Unlocked = false;
+let step4Unlocked = false;
+
+// ─── RADIO STYLING ───────────────────────────────────────────────────────────
+document.querySelectorAll('input[type="radio"][name="lens"]').forEach(radio => {
+  radio.addEventListener('change', () => {
+    document.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+    radio.closest('.radio-option').classList.add('selected');
+  });
+});
+
+// ─── STEP 2 UNLOCK ───────────────────────────────────────────────────────────
+function tryUnlockStep2() {
+  const selected = document.querySelector('input[name="lens"]:checked');
+  const errEl = document.getElementById('step1Error');
+  if (!selected) {
+    errEl.classList.add('visible');
+    return;
+  }
+  errEl.classList.remove('visible');
+  unlockSection('step2', 'step2LockLabel', 'step2Content');
+  step2Unlocked = true;
+  updateProgress();
+  document.getElementById('step2').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// ─── STEP 3 UNLOCK (triggered by checkbox) ───────────────────────────────────
+function tryUnlockStep3() {
+  const checked = document.getElementById('readingCheck').checked;
+  if (!checked) return;
+  unlockSection('step3', 'step3LockLabel', 'step3Content');
+  step3Unlocked = true;
+  updateProgress();
+  document.getElementById('step3').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// ─── AUDIT PROGRESS CHECK ────────────────────────────────────────────────────
+function checkAuditProgress() {
+  const checks = document.querySelectorAll('.audit-check:checked').length;
+  const evInputs = document.querySelectorAll('.evidence-input');
+  let filled = 0;
+  evInputs.forEach(i => { if (i.value.trim().length > 0) filled++; });
+  document.getElementById('auditCounter').textContent = `Checked: ${checks} / 10  |  Evidence notes: ${filled}`;
+}
+
+function tryUnlockStep4() {
+  const checks = document.querySelectorAll('.audit-check:checked').length;
+  const evInputs = document.querySelectorAll('.evidence-input');
+  let filled = 0;
+  evInputs.forEach(i => { if (i.value.trim().length > 0) filled++; });
+  const errEl = document.getElementById('step3Error');
+  if (checks < 5 || filled < 1) {
+    errEl.classList.add('visible');
+    return;
+  }
+  errEl.classList.remove('visible');
+  unlockSection('step4', 'step4LockLabel', 'step4Content');
+  step4Unlocked = true;
+  updateProgress();
+  document.getElementById('step4').scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+// ─── CHECK FINAL PROGRESS (show deliverables) ────────────────────────────────
+function checkFinalProgress() {
+  const change1 = document.getElementById('change1').value.trim();
+  const aiUsed = document.getElementById('aiUsed').value.trim();
+  const myDec = document.getElementById('myDecision').value.trim();
+  const show = change1.length > 0 && (aiUsed.length > 0 || myDec.length > 0);
+  const delivSection = document.getElementById('deliverables-section');
+  const padletSection = document.getElementById('padlet-section');
+  if (show) {
+    delivSection.classList.add('visible');
+    padletSection.classList.add('visible');
+  }
+  updateProgress();
+}
+
+// ─── GENERATE RATIONALE ──────────────────────────────────────────────────────
+function generateRationale() {
+  const lens = (document.querySelector('input[name="lens"]:checked') || {}).value || '[selected lens]';
+  const change1 = document.getElementById('change1').value.trim() || '[Change 1]';
+  const change2 = document.getElementById('change2').value.trim() || '[Change 2]';
+  const b1 = document.getElementById('breakdown1').value.trim() || '[breakdown]';
+
+  // Find first filled audit criterion
+  let criterion = '[audit criterion]';
+  document.querySelectorAll('.evidence-input').forEach(i => {
+    if (i.value.trim() && criterion === '[audit criterion]') {
+      criterion = i.closest('.audit-group')?.querySelector('.audit-group-title')?.textContent?.trim() || '[audit criterion]';
+    }
+  });
+
+  const s1 = `Based on user-test evidence, I changed "${change1}" to reduce ${b1} and improve task clarity and interaction.`;
+  const s2 = `This change is supported by ${lens} and the ${criterion} criterion, and ensures the modality and interaction function as intended.`;
+
+  document.getElementById('sentence1').value = s1;
+  document.getElementById('sentence2').value = s2;
+  document.getElementById('rationaleSentences').hidden = false;
+  document.getElementById('rationaleSentences').scrollIntoView({behavior:'smooth', block:'nearest'});
+  checkFinalProgress();
+}
+
+// ─── DOWNLOAD EVIDENCE (PDF via print) ───────────────────────────────────────
+function downloadEvidence() {
+  const fname = document.getElementById('fname').value.trim();
+  const lname = document.getElementById('lname').value.trim();
+
+  // Gather all data
+  const lens = (document.querySelector('input[name="lens"]:checked') || {}).value || 'Not selected';
+  const b1 = document.getElementById('breakdown1').value.trim() || '—';
+  const b2 = document.getElementById('breakdown2').value.trim() || '—';
+  const c1 = document.getElementById('change1').value.trim() || '—';
+  const c2 = document.getElementById('change2').value.trim() || '—';
+  const s1 = document.getElementById('sentence1').value.trim() || '—';
+  const s2 = document.getElementById('sentence2').value.trim() || '—';
+  const aiUsed = document.getElementById('aiUsed').value.trim() || '—';
+  const myDec = document.getElementById('myDecision').value.trim() || '—';
+
+  const auditLabels = {
+    audit1:'Task is one sentence and visible at the top',
+    audit2:'Outcome/product is explicit',
+    audit10:'Prototype can be used without teacher explanation',
+    audit3:'Interaction steps written (I/P/G) not implied',
+    audit9:'Instructions chunked into steps (low load)',
+    audit4:'Supports are visible (model/word bank/frames/example)',
+    audit5:'Signaling guides sequence (numbers, labels, bolding)',
+    audit6:'No decorative or redundant elements (coherence)',
+    audit7:'Avoid redundancy across modes',
+    audit8:'Text and visuals placed together (contiguity)'
+  };
+
+  let auditRows = '';
+  for (const [id, label] of Object.entries(auditLabels)) {
+    const cb = document.getElementById(id);
+    const evEl = document.getElementById(id.replace('audit','ev'));
+    const checked = cb && cb.checked;
+    const ev = evEl && evEl.value.trim() ? evEl.value.trim() : '';
+    auditRows += `<tr>
+      <td style="text-align:center;font-size:1.1rem;">${checked ? '✓' : '○'}</td>
+      <td>${label}</td>
+      <td style="color:#555;font-style:italic;">${ev}</td>
+    </tr>`;
+  }
+
+  const now = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  const ts = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  const studentName = (lname && fname) ? `${lname}, ${fname}` : '—';
+
+  const html = `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+  <title>S3 PM Quality Audit – ${studentName}</title>
+  <style>
+    body { font-family: Georgia, serif; font-size: 11pt; color: #1a2a3a; margin: 30px 40px; }
+    h1 { font-size: 13pt; color: #004A99; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 2px solid #004A99; padding-bottom: 6px; margin-bottom: 4px; }
+    .meta { font-size: 9pt; color: #555; margin-bottom: 18px; }
+    h2 { font-size: 10.5pt; color: #004A99; margin: 18px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    p { margin: 4px 0 10px; }
+    .label { font-weight: bold; color: #3a5a7a; }
+    .val { margin-left: 8px; }
+    table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
+    th { background: #699CBA; color: #fff; font-size: 9pt; padding: 5px 8px; text-align: left; }
+    td { border-bottom: 1px solid #dde; padding: 5px 8px; font-size: 10pt; vertical-align: top; }
+    tr:nth-child(even) td { background: #f2f7fb; }
+    .box { background: #f2f7fb; border-left: 3px solid #004A99; padding: 8px 12px; margin: 6px 0 12px; border-radius: 0 4px 4px 0; }
+    .transparency { background: #fff8d6; border-left: 3px solid #F7D34A; padding: 8px 12px; margin-top: 8px; border-radius: 0 4px 4px 0; }
+    @media print { body { margin: 15mm 18mm; } }
+  </style></head><body>
+  <h1>Session 3 (PM) – Submission-Ready Quality Audit</h1>
+  <div class="meta">EDU46005 Materials Design &nbsp;|&nbsp; Student: <strong>${studentName}</strong> &nbsp;|&nbsp; Generated: ${ts}</div>
+
+  <h2>Quality Lens Chosen</h2>
+  <div class="box">${lens}</div>
+
+  <h2>Quality Audit Checklist</h2>
+  <table>
+    <tr><th style="width:40px;">✓</th><th>Item</th><th>Evidence in prototype</th></tr>
+    ${auditRows}
+  </table>
+
+  <h2>Top 2 Breakdown Moments</h2>
+  <p><span class="label">1.</span><span class="val">${b1}</span></p>
+  <p><span class="label">2.</span><span class="val">${b2}</span></p>
+
+  <h2>Top 2 Changes to Implement</h2>
+  <p><span class="label">1 (must-do):</span><span class="val">${c1}</span></p>
+  <p><span class="label">2 (high impact):</span><span class="val">${c2}</span></p>
+
+  <h2>Rationale Sentences</h2>
+  <div class="box">${s1}</div>
+  <div class="box">${s2}</div>
+
+  <h2>Transparency</h2>
+  <div class="transparency">
+    <p><span class="label">AI used for:</span><span class="val">${aiUsed}</span></p>
+    <p><span class="label">My decision/edit:</span><span class="val">${myDec}</span></p>
+  </div>
+  <script>window.onload=function(){window.print();}<\/script>
+  </body></html>`;
+
+  const win = window.open('', '_blank');
+  if (win) {
+    win.document.write(html);
+    win.document.close();
+  }
+
+  const el = document.getElementById('downloadSuccess');
+  el.classList.add('visible');
+  setTimeout(() => el.classList.remove('visible'), 3000);
+}
+
+// ─── UNLOCK HELPER ───────────────────────────────────────────────────────────
+function unlockSection(cardId, lockLabelId, contentId) {
+  const card = document.getElementById(cardId);
+  const lockLabel = document.getElementById(lockLabelId);
+  const content = document.getElementById(contentId);
+  card.classList.remove('locked');
+  card.removeAttribute('aria-disabled');
+  lockLabel.style.display = 'none';
+  content.hidden = false;
+}
+
+// ─── PROGRESS BAR ────────────────────────────────────────────────────────────
+function updateProgress() {
+  const checks = document.querySelectorAll('.audit-check:checked').length;
+  const evInputs = document.querySelectorAll('.evidence-input');
+  let evFilled = 0;
+  evInputs.forEach(i => { if (i.value.trim()) evFilled++; });
+  const change1 = document.getElementById('change1').value.trim();
+  const aiUsed = document.getElementById('aiUsed').value.trim();
+  const myDec = document.getElementById('myDecision').value.trim();
+
+  let pct = 0;
+  if (step2Unlocked) pct = 20;
+  if (step3Unlocked) pct = 40;
+  if (step4Unlocked) pct = 60;
+  if (step4Unlocked && change1) pct = 80;
+  if (pct === 80 && (aiUsed || myDec)) pct = 100;
+
+  const fill = document.getElementById('progressFill');
+  fill.style.width = pct + '%';
+  fill.closest('[role="progressbar"]').setAttribute('aria-valuenow', pct);
+}
+</script>
+</body>
+</html>
